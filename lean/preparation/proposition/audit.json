@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The inequality includes cardinality exactly four. Ranks zero through three and infinite sets are outside the scope.",
+      "clause": "finite-rank",
+      "conclusion": "Each admitted X has witnesses F, a quandle structure on F, and a generator map from X for the ensuing conjunction.",
+      "definitions": "The parameters X and Fintype X encode a finite generator set and Fintype.card X counts its elements.",
+      "dependencies": "The rank clause uses Mathlib finite-type cardinality and the quandle instance passed with the existential carrier.",
+      "hypotheses": "The only premise on the generator set is 4 ≤ Fintype.card X, with no imposed structure on X.",
+      "nonvacuity": "The finite type Fin 4 meets the bound with equality, and Fin n supplies a generator type for every natural n at least four.",
+      "quantifiers": "Every finite generator set X is quantified before the implication, and the witnesses may depend on X.",
+      "scope_and_credit": "The finite-rank context is Ta’s Corollary 6.2, and Ta states the threshold n ≥ 4 in Remark 6.3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "There is no finiteness or mediality restriction on Q. The rank cutoff applies to the external generator set X.",
+      "clause": "free-universal-property",
+      "conclusion": "The existential witness F is a commutative quandle that has the free universal property relative to its specified generator map.",
+      "definitions": "Commutativity is the symmetry of ◃. Freeness requires exactly one quandle homomorphism h with h(of x) = v x for every x.",
+      "dependencies": "The definition uses Mathlib’s Quandle homomorphism type and unique-existence quantifier. The pinned upstream freedom predicate has the same body.",
+      "hypotheses": "F has a quandle instance, and the uniqueness clause ranges over targets Q that have a quandle instance and satisfy commutativity.",
+      "nonvacuity": "The singleton quandle provides a possible target, and every assignment to each of the two named quandles is also in scope.",
+      "quantifiers": "For each chosen generator map, the definition ranges over every commutative quandle Q and every assignment v from X to Q.",
+      "scope_and_credit": "The universal property specifies the free commutative quandle named in Remark 6.3 using the commutativity convention in Ta’s §2.1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero coordinates and coincident inputs are allowed. The difference d−d′ can vanish while the other coordinates still use their sums.",
+      "clause": "d1-coordinate-operation",
+      "conclusion": "This gives the operation taQuotientOp1 used on the codomain of the first surjection, with the correction in exactly the first coordinate.",
+      "definitions": "The first coordinate adds the determinant term (bc′−cb′)(d−d′), and the three remaining coordinates are sums. The operation applies L_1 to both negated arguments.",
+      "dependencies": "Frozen declarations agree with the pinned upstream C1, loop1, scale1 and op1. The upstream quandle1 instance uses op1 as its action.",
+      "hypotheses": "All four input coordinates of each argument lie in ZMod 3. Scaling by −1 is taken in the same residue ring.",
+      "nonvacuity": "The four factors give 3^4 = 81 elements, including the zero tuple and the coordinate vectors.",
+      "quantifiers": "The two arguments of L_1 and of the derived quandle operation range over the whole four-coordinate mod-3 carrier.",
+      "scope_and_credit": "Ta §3.1.1 identifies this Kepka–Němec quandle with the first entry of Stanovský’s Example 3.4. The archived Lean evidence fixes the coordinate implementation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The representative lift is defined at 0, 1 and 2, and the two third coordinates may be any residues mod 9.",
+      "clause": "d3-coordinate-operation",
+      "conclusion": "The resulting operation taQuotientOp3 is the codomain operation of the second surjection, with the correction in exactly the third coordinate.",
+      "definitions": "The first two coordinates add mod 3. In the last coordinate the correction uses 3 times the determinant of canonical lifts times c−c′. The operation scales both inputs by 5 before applying L_3.",
+      "dependencies": "Frozen declarations agree with the pinned upstream C3, loop3, scale3 and op3. The upstream quandle3 instance uses op3 as its action.",
+      "hypotheses": "The only lifts in the determinant are the first two coordinates, from their canonical representatives in {0,1,2} to ZMod 9.",
+      "nonvacuity": "The three factors give 3²·9 = 81 elements. The last factor supplies residues outside the image of the canonical mod-3 lift.",
+      "quantifiers": "Both inputs range independently over two mod-3 coordinates and one mod-9 coordinate.",
+      "scope_and_credit": "Ta §3.1.1 identifies this Kepka–Němec quandle with the third entry of Stanovský’s Example 3.4. The archived Lean evidence fixes the coordinate implementation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "This branch is required at rank four and all larger finite ranks. It must coexist with the D(3) branch on the same source.",
+      "clause": "quotient-d1",
+      "conclusion": "There is a surjective quandle homomorphism directed from F(X) to D(1), supplying the first branch of the conjunction.",
+      "definitions": "The first named quotient is expressed by a function F → TaQuotientD1, pointwise operation preservation, and Function.Surjective.",
+      "dependencies": "The homomorphism test uses the convention from Ta §2.1 and the coordinate operation in frozen Target.lean. The fixed upstream result supplies a map and its surjectivity.",
+      "hypotheses": "The domain is the free commutative quandle indexed by X, whose only rank premise is the preceding lower bound of four.",
+      "nonvacuity": "Surjectivity demands a preimage for every element of the explicit 81-element carrier, including nonzero coordinate tuples.",
+      "quantifiers": "For every admitted X there is a first map from the common free witness F. Its operation-preservation equation holds for all x and y in F.",
+      "scope_and_credit": "This is the D(1) portion of Ta’s conjecture. Its codomain is the model attributed by Ta to Kepka and Němec, and TrureTuring supplies the proof.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "This branch is required at rank four and all larger finite ranks. The target does not impose uniqueness of either quotient map.",
+      "clause": "quotient-d3",
+      "conclusion": "There is a surjective quandle homomorphism directed from F(X) to D(3), supplying the second branch of the conjunction.",
+      "definitions": "The second named quotient is expressed by a function F → TaQuotientD3 with an operation-preservation equation and Function.Surjective.",
+      "dependencies": "The homomorphism test uses the convention from Ta §2.1 and the D(3) coordinate operation in frozen Target.lean. The fixed upstream result supplies the second map.",
+      "hypotheses": "The D(3) map has the very same free source and finite rank premise as the D(1) map, with separate witnesses for the two maps.",
+      "nonvacuity": "Every one of the 81 codomain elements must have a preimage, including all nine residues in the third coordinate at fixed first coordinates.",
+      "quantifiers": "For every admitted X there is a second map from that same free witness F. The map equation holds for every pair of elements in F.",
+      "scope_and_credit": "This is the D(3) portion of Ta’s conjecture. Its codomain is the model attributed by Ta to Kepka and Němec, and TrureTuring supplies the proof.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "90b35b8a5b05a0019ba7c704ed0f50fd49e184351384dd629682fe3cfb47bb13",
+  "repository": "lean4human/L4H-20261210-052621-82BC-TaRemark63FreeCommutativeQuandleQuotients",
+  "reviewer_operation": "site-review-zVHIPQb9lID78qhdONlTt-OjzgBhGKifJ234uyiJatg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The six anchored clauses account for the finite-rank premise, the common free source including commutativity and unique extension, both named codomain models, and both directed surjective homomorphisms. The conjunctive quantifiers preserve the full Remark 6.3 conjecture. The following sentence of the remark gives non-mediality as a consequence, and Corollary 6.2 gives the distinct lower-rank result. Ta’s §3.1.1 identifies the codomains and the fixed Lean source records their coordinate realizations.",
+  "source_digest": "dec7e0b4373b276b20bb1c2d821b813965a8b1a013af3d196fb9d27f3ab6f14a",
+  "target_id": "proposition"
+}

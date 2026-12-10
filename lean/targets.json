@@ -24,6 +24,30 @@
           "value": "中位律传给辫的满同态像。任一个指定的商都足以证明自由交换辫在每个至少为四的有限秩上不满足中位律，从而与推论 6.2 一起确定有限秩情形下的分界。"
         }
       },
+      "review": {
+        "boundary_cases": "The bound is inclusive at rank four. Corollary 6.2 covers positive ranks one through three. The registered statement concerns neither rank zero nor infinite rank.",
+        "correspondence": {
+          "conclusion": "For each such X, there is one free commutative quandle F(X) with two surjective quandle homomorphisms, one onto D(1) and one onto D(3).",
+          "correspondence": "Target.lean lines 31–41 express the free source and rank premise. Lines 42–45 express both surjections with the operations of lines 6–28. The assumptions in both languages describe those same operations.",
+          "definitions": "A commutative quandle is a quandle with a symmetric binary operation. The free universal property uses unique extension of every generator assignment, and a quotient is expressed by a surjective operation-preserving map.",
+          "hypotheses": "The sole external hypothesis on X is finite cardinality at least four. Commutativity of Q is used as an internal premise in the free universal property.",
+          "reviewer": "site-review-zVHIPQb9lID78qhdONlTt-OjzgBhGKifJ234uyiJatg",
+          "scope": "The registered proposition is the conjunction in Remark 6.3 for finite rank at least four. Non-mediality of the source is a consequence. The low-rank corollary and the Bardakov–Elhamdadi questions have separate scopes.",
+          "source_statement": "Ta, arXiv:2602.08875v2, p. 12, Remark 6.3, conjectures that both named quandles are quotients of the free commutative quandle on X when its finite rank n is at least four."
+        },
+        "dependencies": "The target uses Mathlib and its quandle and finite-type definitions. Ta’s §§2.1 and 3.1.1 give the mathematical conventions and the named models. The fixed upstream proof uses the same free predicate and coordinate operations.",
+        "domains": "X is a finite generator set and F is a quandle carrier with generator map of. The codomains have carriers (ZMod 3)^4 and (ZMod 3)^2 × ZMod 9. Q ranges over commutative quandles in the universal property.",
+        "evidence": {
+          "audit_sha256": "bd8214cdffe476c94f1f52443db4f0b191bd91c09978923565b0f28e7a4605dd",
+          "owner_pull_request": 1,
+          "proposal_sha256": "90b35b8a5b05a0019ba7c704ed0f50fd49e184351384dd629682fe3cfb47bb13"
+        },
+        "nonvacuity": "Fin 4 meets the hypothesis. Both named codomains have 81 elements and require genuine surjectivity onto their full carriers.",
+        "preparer": "site-publication-aa904d1e7147690534ed7295e9a1c5f2c3189d6e",
+        "reviewer": "site-review-zVHIPQb9lID78qhdONlTt-OjzgBhGKifJ234uyiJatg",
+        "source_sha256": "dec7e0b4373b276b20bb1c2d821b813965a8b1a013af3d196fb9d27f3ab6f14a",
+        "target_digest": "9acd474209dc7f412cf6d1e9f4d13fec74d9ec24e3425567c010d770eed4beb0"
+      },
       "source": {
         "authors": [
           "Lực Ta"
@@ -34,7 +58,7 @@
         "revision": "aa904d1e7147690534ed7295e9a1c5f2c3189d6e",
         "sha256": "dec7e0b4373b276b20bb1c2d821b813965a8b1a013af3d196fb9d27f3ab6f14a"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "9acd474209dc7f412cf6d1e9f4d13fec74d9ec24e3425567c010d770eed4beb0"
     }
   }

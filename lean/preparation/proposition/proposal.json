@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every finite set $X$ with $|X|\\ge 4$, let $F(X)$ be the free commutative quandle on $X$. Do there exist surjective quandle homomorphisms",
+      "id": "finite-rank",
+      "lean_fragment": "  ∀ (X : Type) [Fintype X], 4 ≤ Fintype.card X →\n    ∃ (F : Type) (quandleF : Quandle F) (of : X → F),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A commutative quandle has a symmetric binary operation. Freeness means that every map from $X$ to any commutative quandle extends uniquely to a quandle homomorphism from $F(X)$.",
+      "id": "free-universal-property",
+      "lean_fragment": "def TaQuotientIsFreeCommutative (X F : Type) [Quandle F] (of : X → F) : Prop :=\n  (∀ x y : F, x ◃ y = y ◃ x) ∧\n  ∀ (Q : Type) [Quandle Q], (∀ x y : Q, x ◃ y = y ◃ x) →\n    ∀ v : X → Q, ∃! h : F →◃ Q, ∀ x, h (of x) = v x",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In the coordinate model of $D(1)$, for $x=(a,b,c,d)$ and $y=(a^{\\prime},b^{\\prime},c^{\\prime},d^{\\prime})$ in $(\\mathbb{Z}/3\\mathbb{Z})^4$, use the formula\n$$\nL_1(x,y)=\\bigl(a+a'+(bc'-cb')(d-d'),\\,b+b',\\,c+c',\\,d+d'\\bigr).\n$$\nThe quandle operation is $x *_1 y=L_1(-x,-y)$.",
+      "id": "d1-coordinate-operation",
+      "lean_fragment": "abbrev TaQuotientD1 := ZMod 3 × ZMod 3 × ZMod 3 × ZMod 3\nabbrev TaQuotientD3 := ZMod 3 × ZMod 3 × ZMod 9\n\nprivate def taQuotientLoop1 (x y : TaQuotientD1) : TaQuotientD1 :=\n  (x.1 + y.1 + (x.2.1 * y.2.2.1 - x.2.2.1 * y.2.1) * (x.2.2.2 - y.2.2.2),\n    x.2.1 + y.2.1, x.2.2.1 + y.2.2.1, x.2.2.2 + y.2.2.2)\n\nprivate def taQuotientScale1 (m : ZMod 3) (x : TaQuotientD1) : TaQuotientD1 :=\n  (m * x.1, m * x.2.1, m * x.2.2.1, m * x.2.2.2)\n\ndef taQuotientOp1 (x y : TaQuotientD1) : TaQuotientD1 :=\n  taQuotientLoop1 (taQuotientScale1 (-1) x) (taQuotientScale1 (-1) y)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $D(3)$, take $x=(a,b,c)$ and $y=(a^{\\prime},b^{\\prime},c^{\\prime})$ in $(\\mathbb{Z}/3\\mathbb{Z})^2\\times\\mathbb{Z}/9\\mathbb{Z}$ and use\n$$\nL_3(x,y)=\\bigl(a+a',\\,b+b',\\,c+c'+3(\\bar a\\bar b'-\\bar b\\bar a')(c-c')\\bigr).\n$$\nHere the bar lifts a residue modulo $3$ to its representative in $\\{0,1,2\\}$, viewed modulo $9$. The quandle operation is $x *_3 y=L_3(5x,5y)$, with multiplication by $5$ taken coordinatewise.",
+      "id": "d3-coordinate-operation",
+      "lean_fragment": "private def taQuotientLoop3 (x y : TaQuotientD3) : TaQuotientD3 :=\n  (x.1 + y.1, x.2.1 + y.2.1,\n    x.2.2 + y.2.2 + 3 * ((x.1.val : ZMod 9) * (y.2.1.val : ZMod 9) -\n      (x.2.1.val : ZMod 9) * (y.1.val : ZMod 9)) * (x.2.2 - y.2.2))\n\nprivate def taQuotientScale3 (x : TaQuotientD3) : TaQuotientD3 :=\n  (5 * x.1, 5 * x.2.1, 5 * x.2.2)\n\ndef taQuotientOp3 (x y : TaQuotientD3) : TaQuotientD3 :=\n  taQuotientLoop3 (taQuotientScale3 x) (taQuotientScale3 y)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every finite set $X$ with $|X|\\ge 4$, let $F(X)$ be the free commutative quandle on $X$. Do there exist surjective quandle homomorphisms\n$$\nF(X)\\twoheadrightarrow D(1)",
+      "id": "quotient-d1",
+      "lean_fragment": "        (∃ f : F → TaQuotientD1,\n          Function.Surjective f ∧ ∀ x y : F, f (x ◃ y) = taQuotientOp1 (f x) (f y)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "F(X)\\twoheadrightarrow D(3),\n$$\nwhere $D(1)$ and $D(3)$ are the two non-medial commutative quandles of order $81$ identified in §3.1.1 of Ta’s paper?",
+      "id": "quotient-d3",
+      "lean_fragment": "        (∃ f : F → TaQuotientD3,\n          Function.Surjective f ∧ ∀ x y : F, f (x ◃ y) = taQuotientOp3 (f x) (f y))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-aa904d1e7147690534ed7295e9a1c5f2c3189d6e",
+  "reading": {
+    "en": {
+      "contribution": "The target spells out the free universal property and both surjective homomorphisms on one free source for each finite generating set of size at least four. The operations in the two codomains are given explicitly.",
+      "credit": "Lực Ta posed the joint conjecture in Remark 6.3 of arXiv:2602.08875v2. Ta’s §3.1.1 credits Kepka and Němec for the two quandles and cites Stanovský for their descriptions. The fixed TrureTuring declaration proves both quotient assertions.",
+      "motivation": "Ta’s Corollary 6.2 establishes mediality at ranks one through three. A surjection onto either named non-medial quandle would make the medial identity fail in the free commutative quandle from rank four onward in the finite range.",
+      "statement": "For every finite set $X$ with $|X|\\ge 4$, let $F(X)$ be the free commutative quandle on $X$. Do there exist surjective quandle homomorphisms\n$$\nF(X)\\twoheadrightarrow D(1)\n\\qquad\\text{and}\\qquad\nF(X)\\twoheadrightarrow D(3),\n$$\nwhere $D(1)$ and $D(3)$ are the two non-medial commutative quandles of order $81$ identified in §3.1.1 of Ta’s paper?",
+      "title": "Ta’s Remark 6.3 on Quotients of Free Commutative Quandles"
+    },
+    "zh": {
+      "contribution": "目标将自由泛性质和两个满射辫同态写成同一命题。对每个至少有四个元素的有限生成元集合，两个同态共享一个自由交换辫作源，各自的目标运算均用坐标给出。",
+      "credit": "联合猜想由 Lực Ta 在 arXiv:2602.08875v2 的备注 6.3 提出。第 3.1.1 节将两个辫归功于 Kepka 与 Němec，并引 Stanovský 的描述。固定版本的 TrureTuring 声明证明整个商命题。",
+      "motivation": "Ta 的推论 6.2 证明有限秩一至三的自由交换辫满足中位律。中位律在满同态像中保持，因此任一个指定非中位商都能证明有限秩至少为四时的自由交换辫不满足中位律。",
+      "statement": "对任意满足 $|X|\\ge 4$ 的有限集合 $X$，令 $F(X)$ 为以 $X$ 为生成元的自由交换辫。是否存在以下两个满射辫同态？\n$$\nF(X)\\twoheadrightarrow D(1)\n\\qquad\\text{和}\\qquad\nF(X)\\twoheadrightarrow D(3).\n$$\n这里 $D(1)$ 和 $D(3)$ 是 Ta 在论文第 3.1.1 节指明的两个 $81$ 阶非中位交换辫。",
+      "title": "Lực Ta 备注 6.3 中自由交换辫的两个商"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-052621-82BC-TaRemark63FreeCommutativeQuandleQuotients",
+  "review_scope": {
+    "boundary_cases": "The bound is inclusive at rank four. Corollary 6.2 covers positive ranks one through three. The registered statement concerns neither rank zero nor infinite rank.",
+    "correspondence": {
+      "conclusion": "For each such X, there is one free commutative quandle F(X) with two surjective quandle homomorphisms, one onto D(1) and one onto D(3).",
+      "correspondence": "Target.lean lines 31–41 express the free source and rank premise. Lines 42–45 express both surjections with the operations of lines 6–28. The assumptions in both languages describe those same operations.",
+      "definitions": "A commutative quandle is a quandle with a symmetric binary operation. The free universal property uses unique extension of every generator assignment, and a quotient is expressed by a surjective operation-preserving map.",
+      "hypotheses": "The sole external hypothesis on X is finite cardinality at least four. Commutativity of Q is used as an internal premise in the free universal property.",
+      "reviewer": "site-review-zVHIPQb9lID78qhdONlTt-OjzgBhGKifJ234uyiJatg",
+      "scope": "The registered proposition is the conjunction in Remark 6.3 for finite rank at least four. Non-mediality of the source is a consequence. The low-rank corollary and the Bardakov–Elhamdadi questions have separate scopes.",
+      "source_statement": "Ta, arXiv:2602.08875v2, p. 12, Remark 6.3, conjectures that both named quandles are quotients of the free commutative quandle on X when its finite rank n is at least four."
+    },
+    "dependencies": "The target uses Mathlib and its quandle and finite-type definitions. Ta’s §§2.1 and 3.1.1 give the mathematical conventions and the named models. The fixed upstream proof uses the same free predicate and coordinate operations.",
+    "domains": "X is a finite generator set and F is a quandle carrier with generator map of. The codomains have carriers (ZMod 3)^4 and (ZMod 3)^2 × ZMod 9. Q ranges over commutative quandles in the universal property.",
+    "nonvacuity": "Fin 4 meets the hypothesis. Both named codomains have 81 elements and require genuine surjectivity onto their full carriers.",
+    "preparer": "site-publication-aa904d1e7147690534ed7295e9a1c5f2c3189d6e",
+    "reviewer": "site-review-zVHIPQb9lID78qhdONlTt-OjzgBhGKifJ234uyiJatg",
+    "source_sha256": "dec7e0b4373b276b20bb1c2d821b813965a8b1a013af3d196fb9d27f3ab6f14a",
+    "target_digest": "9acd474209dc7f412cf6d1e9f4d13fec74d9ec24e3425567c010d770eed4beb0"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Lực Ta"
+    ],
+    "locator": "arXiv:2602.08875v2, §6.2, Remark 6.3, printed and PDF p. 12. The two quotients are conjectured for finite n ≥ 4. Corollary 6.2 on the same page supplies the preceding finite-rank context.",
+    "path": "README.md",
+    "prior_credit": "Kepka and Němec constructed the two named quandles, as cited by Ta in §3.1.1. Ta’s Corollary 6.2 establishes mediality for ranks one through three. The pinned TrureTuring declaration TaFreeQuandleQuotients.result proves both quotient assertions in the full stated range.",
+    "revision": "aa904d1e7147690534ed7295e9a1c5f2c3189d6e",
+    "sha256": "dec7e0b4373b276b20bb1c2d821b813965a8b1a013af3d196fb9d27f3ab6f14a"
+  },
+  "source_digest": "dec7e0b4373b276b20bb1c2d821b813965a8b1a013af3d196fb9d27f3ab6f14a",
+  "sources": {
+    "README.md": {
+      "sha256": "dec7e0b4373b276b20bb1c2d821b813965a8b1a013af3d196fb9d27f3ab6f14a"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped Quandles\n\n-- Coordinate models for D(1) and D(3) in Ta's Remark 6.3.\nabbrev TaQuotientD1 := ZMod 3 × ZMod 3 × ZMod 3 × ZMod 3\nabbrev TaQuotientD3 := ZMod 3 × ZMod 3 × ZMod 9\n\nprivate def taQuotientLoop1 (x y : TaQuotientD1) : TaQuotientD1 :=\n  (x.1 + y.1 + (x.2.1 * y.2.2.1 - x.2.2.1 * y.2.1) * (x.2.2.2 - y.2.2.2),\n    x.2.1 + y.2.1, x.2.2.1 + y.2.2.1, x.2.2.2 + y.2.2.2)\n\nprivate def taQuotientScale1 (m : ZMod 3) (x : TaQuotientD1) : TaQuotientD1 :=\n  (m * x.1, m * x.2.1, m * x.2.2.1, m * x.2.2.2)\n\ndef taQuotientOp1 (x y : TaQuotientD1) : TaQuotientD1 :=\n  taQuotientLoop1 (taQuotientScale1 (-1) x) (taQuotientScale1 (-1) y)\n\nprivate def taQuotientLoop3 (x y : TaQuotientD3) : TaQuotientD3 :=\n  (x.1 + y.1, x.2.1 + y.2.1,\n    x.2.2 + y.2.2 + 3 * ((x.1.val : ZMod 9) * (y.2.1.val : ZMod 9) -\n      (x.2.1.val : ZMod 9) * (y.1.val : ZMod 9)) * (x.2.2 - y.2.2))\n\nprivate def taQuotientScale3 (x : TaQuotientD3) : TaQuotientD3 :=\n  (5 * x.1, 5 * x.2.1, 5 * x.2.2)\n\ndef taQuotientOp3 (x y : TaQuotientD3) : TaQuotientD3 :=\n  taQuotientLoop3 (taQuotientScale3 x) (taQuotientScale3 y)\n\n/-- The freeness condition for a commutative quandle with generators indexed by X. -/\ndef TaQuotientIsFreeCommutative (X F : Type) [Quandle F] (of : X → F) : Prop :=\n  (∀ x y : F, x ◃ y = y ◃ x) ∧\n  ∀ (Q : Type) [Quandle Q], (∀ x y : Q, x ◃ y = y ◃ x) →\n    ∀ v : X → Q, ∃! h : F →◃ Q, ∀ x, h (of x) = v x\n\n/-- Both named quandles are quotients for every finite rank at least four. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (X : Type) [Fintype X], 4 ≤ Fintype.card X →\n    ∃ (F : Type) (quandleF : Quandle F) (of : X → F),\n      letI : Quandle F := quandleF\n      TaQuotientIsFreeCommutative X F of ∧\n        (∃ f : F → TaQuotientD1,\n          Function.Surjective f ∧ ∀ x y : F, f (x ◃ y) = taQuotientOp1 (f x) (f y)) ∧\n        (∃ f : F → TaQuotientD3,\n          Function.Surjective f ∧ ∀ x y : F, f (x ◃ y) = taQuotientOp3 (f x) (f y))\n",
+    "state": "preparing",
+    "target_digest": "9acd474209dc7f412cf6d1e9f4d13fec74d9ec24e3425567c010d770eed4beb0"
+  },
+  "target_id": "proposition"
+}
