@@ -8,5 +8,9 @@ theorem wishpool_solution : wishpool_target_prop := by
     D5.S3.FiniteGroups.Quandles.TaFreeQuandleQuotients.result X hX
   refine ⟨D5.S3.FiniteGroups.Quandles.TaFreeQuandleQuotients.Free X, inferInstance,
     D5.S3.FiniteGroups.Quandles.TaFreeQuandleQuotients.generator, hfree, ?_, ?_⟩
-  · exact ⟨f₁, hf₁, fun x y => f₁.map_act x y⟩
-  · exact ⟨f₃, hf₃, fun x y => f₃.map_act x y⟩
+  · refine ⟨f₁, hf₁, ?_⟩
+    intro x y
+    rw [f₁.map_act] <;> rfl
+  · refine ⟨f₃, hf₃, ?_⟩
+    intro x y
+    rw [f₃.map_act] <;> rfl
